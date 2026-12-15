@@ -15,7 +15,8 @@ test.describe("Landing page", () => {
   test("todas as seções obrigatórias existem na ordem da jornada", async ({ page }) => {
     await page.goto("/");
     const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((e) => e.id));
-    expect(ids).toEqual(["inicio", "solucoes", "sobre", "resultados", "imprensa", "contato"]);
+    expect(ids).toEqual(["inicio", "solucoes", "sobre", "especialistas", "resultados", "imprensa", "contato"]);
+    await expect(page.getByRole("heading", { name: /uma história construída a dois/i })).toBeAttached();
     await expect(page.getByRole("heading", { name: "Nossas Soluções" })).toBeAttached();
     await expect(page.getByRole("heading", { name: "Nossos Resultados" })).toBeAttached();
     await expect(page.getByRole("heading", { name: /matérias publicadas no jornal news rondônia/i })).toBeAttached();
@@ -68,15 +69,36 @@ test.describe("Landing page", () => {
     }
   });
 
-  test("fotos do Pedro carregam na hero e em Sobre", async ({ page }) => {
+  test("fotos: Pedro na hero, casal em Quem Somos e um tópico para cada especialista", async ({ page }) => {
     await page.goto("/");
+    const loaded = (el: HTMLImageElement) => el.complete && el.naturalWidth > 0;
     const hero = page.locator("#inicio img");
-    await expect(hero).toHaveAttribute("alt", /Pedro Fonseca/);
-    await expect.poll(() => hero.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
-    await page.locator("#sobre").scrollIntoViewIfNeeded();
-    const about = page.locator("#sobre img").first();
-    await expect(about).toHaveAttribute("loading", "lazy");
-    await expect.poll(() => about.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    await expect(hero).toHaveAttribute("src", /pedro-hero/);
+    await expect.poll(() => hero.evaluate(loaded)).toBe(true);
+    const checks: Array<[string, RegExp, RegExp]> = [
+      ["#sobre img", /casal-pedro-cristiana/, /Pedro Fonseca e Cristiana Fonseca/],
+      ["#pedro-fonseca img", /pedro-retrato/, /Pedro Fonseca/],
+      ["#matheus-torrente img", /matheus-retrato/, /Matheus Torrente/],
+    ];
+    for (const [selector, src, alt] of checks) {
+      const img = page.locator(selector);
+      await img.scrollIntoViewIfNeeded();
+      await expect(img).toHaveAttribute("src", src);
+      await expect(img).toHaveAttribute("alt", alt);
+      await expect(img).toHaveAttribute("loading", "lazy");
+      await expect.poll(() => img.evaluate(loaded)).toBe(true);
+    }
+    await expect(page.locator("#pedro-fonseca h3")).toHaveText("Pedro Fonseca");
+    await expect(page.locator("#matheus-torrente h3")).toHaveText("Matheus Torrente");
+    await expect(page.locator("#sobre")).toContainText("Cristiana Fonseca");
+    await expect(page.locator("#sobre")).toContainText("CP Assessoria");
+  });
+
+  test("contador de resultados termina nos valores do portfólio", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#resultados").scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-countup="25"]')).toHaveText("25", { timeout: 5000 });
+    await expect(page.locator('[data-countup="20"]')).toHaveText("20", { timeout: 5000 });
   });
 
   test("contatos do portfólio: Pedro, Matheus, Instagram e endereço", async ({ page }) => {
@@ -110,6 +132,8 @@ test.describe("Landing page", () => {
         await new Promise((r) => setTimeout(r, 40));
       }
     });
+    // espera o fim dos fades de entrada (opacidade) antes de medir o contraste
+    await page.waitForTimeout(1500);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();

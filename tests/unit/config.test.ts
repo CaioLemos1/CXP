@@ -89,7 +89,10 @@ describe("buildOrganizationJsonLd", () => {
       email: "timecpconsultoria@gmail.com",
       telephone: "+5569993540460",
       areaServed: { "@type": "State", name: "Rondônia" },
-      founder: [{ "@type": "Person", name: "Pedro Fonseca" }],
+      founder: [
+        { "@type": "Person", name: "Pedro Fonseca" },
+        { "@type": "Person", name: "Cristiana Fonseca" },
+      ],
       sameAs: ["https://www.instagram.com/cxpinvestimentos/"],
       address: "Rua Exemplo, 1",
       taxID: "00.000.000/0001-00",
@@ -124,6 +127,16 @@ describe("dados do Portfólio Comercial 3.0", () => {
       ["Matheus Torrente", "5569992162700"],
     ]);
     expect(siteConfig.social.instagram?.handle).toBe("@cxpinvestimentos");
+  });
+  it("fundadores e fotos de cada especialista", () => {
+    expect(siteConfig.people).toEqual({ founder: "Pedro Fonseca", cofounder: "Cristiana Fonseca" });
+    expect(siteConfig.images.hero.src).toBe("/images/pedro-hero.jpg");
+    expect(siteConfig.images.couple.src).toBe("/images/casal-pedro-cristiana.jpg");
+    expect(siteConfig.team.map((p) => p.photo.src)).toEqual([
+      "/images/pedro-retrato.jpg",
+      "/images/matheus-retrato.jpg",
+    ]);
+    for (const person of siteConfig.team) expect(person.pillars).toHaveLength(3);
   });
   it("todos os telefones da equipe são válidos", () => {
     for (const person of siteConfig.team) expect(normalizeBrazilianPhone(person.whatsapp)).toBe(person.whatsapp);

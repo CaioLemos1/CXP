@@ -13,12 +13,11 @@ Tudo o que é configurável fica em **`src/config/site.ts`**. Itens que não con
 
 | Campo                                                          | Situação                                                                                                                                                          | O que fazer                                                                                                                                                        |
 | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `images.hero` / `images.about` | ✅ Fotos do Pedro Fonseca (`public/images/pedro-hero.jpg`, `pedro-leitura.jpg`). | — |
+| Fotos | ✅ Hero: `pedro-hero.jpg` · Quem Somos: `casal-pedro-cristiana.jpg` · Especialistas: `pedro-retrato.jpg`, `matheus-retrato.jpg`. | — |
 | `images.logo` | ✅ Logo oficial branca com fundo transparente (`public/images/logo-cxp.png`, 709×362 px). Para nitidez máxima em telas grandes, a versão SVG pode substituí-la no futuro. | — |
 | Contatos | ✅ Portfólio Comercial 3.0: (69) 99354-0460 (Pedro, principal) e (69) 99216-2700 (Matheus), @cxpinvestimentos. | — |
 | `contact.address` | Av. Campos Sales, nº 2437 – Centro (portfólio). A cidade/UF "Porto Velho – RO" foi acrescentada por nós. | Confirmar. |
 | `contact.email` | O Portfólio 3.0 não traz e-mail; mantido o do portfólio anterior (usado no rodapé e nas páginas legais). | Confirmar ou substituir. |
-| Foto do Matheus | Recorte em baixa resolução extraído do PDF do portfólio (avatar pequeno). | Enviar foto original e substituir `public/images/matheus-torrente.jpg`. |
 | `url`                                                          | Usa `NEXT_PUBLIC_SITE_URL`.                                                                                                                                       | Definir o domínio oficial (ver `.env.example`).                                                                                                                    |
 | `legal.cnpj`, `legal.dataProtectionOfficer` | Não informados. | Preencher. Enquanto `null`, aparecem como `[a preencher]` nas páginas legais. |
 | Páginas legais                                                 | Minutas.                                                                                                                                                          | **Revisão jurídica obrigatória** antes da publicação.                                                                                                              |
@@ -96,8 +95,9 @@ src/
   components/
     layout/               Header, Footer, LegalPage
     sections/             HeroSection, SolutionsSection, AboutSection,
-                          TeamCards, ResultsSection, PressSection, FinalCTA
-    ui/                   WhatsAppButton, Reveal, MotionProvider, Icon, Logo, CurrentYear
+                          ExpertsSection, ResultsSection, PressSection, FinalCTA, DrawLine
+    ui/                   WhatsAppButton, Reveal, MotionProvider, ParallaxImage, CountUp,
+                          Marquee, ScrollProgress, Icon, Logo, CurrentYear
   config/site.ts          configuração central (contato, WhatsApp, imagens, dados legais)
   content/                textos e dados das seções
   lib/                    lógica pura testada: whatsapp, format, press,
@@ -114,4 +114,6 @@ scripts/                  check-links.mjs, screenshot.mjs
 - **Hero sem JavaScript bloqueante:** texto renderizado no servidor com animação CSS; foto do Pedro com prioridade de carregamento.
 - **Motion** carregado via `LazyMotion` + `domAnimation` (pacote mínimo); `MotionConfig reducedMotion="user"`.
 - **Imprensa sem imagens de capa:** não há autorização confirmada de uso; os cards são tipográficos.
+- **Dinâmica (14/12/2026):** barra de progresso de leitura, títulos revelados linha a linha, faixa contínua com as frentes da CXP, fotos com parallax, lista de soluções interativa, linha do tempo que se desenha e contadores animados. Tudo com `transform`/`opacity` e respeitando movimento reduzido.
+- **Quem Somos:** história do casal fundador (portfólio anterior) somada ao propósito e à trajetória do Portfólio 3.0.
 - **Visual:** azul-marinho + dourado, seguindo o modelo de referência aprovado em 13/11/2026, com textos curtos.

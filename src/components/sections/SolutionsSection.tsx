@@ -5,43 +5,59 @@ import { Reveal } from "../ui/Reveal";
 
 export function SolutionsSection() {
   return (
-    <section id="solucoes" aria-labelledby="solutions-title" className="bg-paper py-20 sm:py-24">
-      <div className="container-x text-center">
-        <Reveal>
-          <h2 id="solutions-title" className="heading text-[clamp(2rem,3.6vw,2.75rem)] text-navy">
-            Nossas Soluções
-          </h2>
-          <span className="gold-rule mx-auto mt-5" />
-          <p className="mt-6 text-[1.02rem] text-slate">
-            Soluções em crédito, consórcios, educação e planejamento financeiro.
-          </p>
-        </Reveal>
+    <section id="solucoes" aria-labelledby="solutions-title" className="bg-paper py-24 sm:py-32">
+      <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-4">
+          <Reveal className="lg:sticky lg:top-32">
+            <p className="eyebrow text-gold-deep">O que fazemos</p>
+            <h2 id="solutions-title" className="heading mt-4 text-[clamp(2.2rem,4vw,3.2rem)] text-navy">
+              Nossas Soluções
+            </h2>
+            <span className="gold-rule mt-6" />
+            <p className="mt-6 max-w-sm text-[1.02rem] leading-relaxed text-slate">
+              Soluções em crédito, consórcios, educação e planejamento financeiro, de acordo com o seu perfil e
+              objetivos.
+            </p>
+          </Reveal>
+        </div>
 
-        <ul className="mt-14 grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-navy/10">
+        <ol className="border-t border-navy/15 lg:col-span-8">
           {solutions.map((item, index) => (
-            <Reveal as="li" key={item.id} delay={0.07 * index} className="flex px-3">
+            <Reveal as="li" key={item.id} delay={0.06 * index} className="border-b border-navy/15">
               <a
                 href={whatsappTopicUrl(item.title)}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cta={`solucao-${item.id}`}
-                className="group flex w-full flex-col items-center rounded-lg px-3 py-4 transition-colors duration-300 hover:bg-cream/70"
+                className="group relative grid grid-cols-[auto_1fr_auto] items-start gap-x-5 gap-y-2 overflow-hidden px-1 py-8 sm:gap-x-8 sm:px-4"
               >
-                <Icon
-                  name={item.icon}
-                  className="size-12 text-gold transition-transform duration-500 group-hover:-translate-y-1"
+                {/* fundo que desliza ao passar o mouse */}
+                <span
+                  aria-hidden
+                  className="absolute inset-0 origin-left scale-x-0 bg-cream transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-x-100"
                 />
-                <h3 className="heading mt-5 text-[1.3rem] font-semibold text-navy">{item.title}</h3>
-                <p className="mt-3 max-w-[17rem] text-[0.93rem] leading-relaxed text-slate">{item.text}</p>
-                <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-gold-deep transition-colors group-hover:text-navy">
-                  Saiba mais
-                  <Icon name="arrow-right" className="size-3.5 transition-transform group-hover:translate-x-1" />
+                <span className="heading relative pt-1 text-sm italic text-gold-deep">
+                  {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="sr-only"> sobre {item.title} no WhatsApp (abre em nova aba)</span>
+                <span className="relative">
+                  <span className="flex items-center gap-4">
+                    <Icon name={item.icon} className="hidden size-8 shrink-0 text-gold sm:block" />
+                    <span className="heading text-[clamp(1.4rem,2.4vw,2rem)] font-semibold text-navy transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-2">
+                      {item.title}
+                    </span>
+                  </span>
+                  <span className="mt-3 block max-w-xl text-[0.97rem] leading-relaxed text-slate sm:pl-12">
+                    {item.text}
+                  </span>
+                </span>
+                <span className="relative inline-flex size-11 items-center justify-center rounded-full border border-navy/20 text-navy transition-[background-color,border-color,transform] duration-500 group-hover:rotate-45 group-hover:border-gold group-hover:bg-gold">
+                  <Icon name="arrow-up-right" className="size-4" />
+                </span>
+                <span className="sr-only"> — saiba mais sobre {item.title} no WhatsApp (abre em nova aba)</span>
               </a>
             </Reveal>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );
